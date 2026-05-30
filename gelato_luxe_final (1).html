@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GELATO LUXE — Artisan Ice Cream</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0A0A0A; --surface:#111; --surface2:#181818; --surface3:#1e1e1e;
+  --gold:#C9973A; --gold-light:#E8B84B; --cream:#F5ECD7;
+  --muted:#6B6560; --muted2:#8A8480;
+  --border:rgba(201,151,58,0.15); --border-soft:rgba(255,255,255,0.06);
+  --red:#C94040; --green:#4CAF6E; --blue:#4A90C9;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream);}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold)!important;color:#000!important;padding:0.55rem 1.4rem;border-radius:2px;font-weight:500!important;}
+.nav-cta:hover{background:var(--gold-light)!important;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem;z-index:2;}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;animation:fadeUp 0.8s ease both;}
+.hero-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--gold);}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5vw,5.5rem);font-weight:300;line-height:1.05;color:var(--cream);margin-bottom:1.5rem;animation:fadeUp 0.8s 0.1s ease both;}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:0.98rem;color:var(--muted);line-height:1.8;max-width:400px;margin-bottom:2.5rem;font-weight:300;animation:fadeUp 0.8s 0.2s ease both;}
+.hero-actions{display:flex;gap:1rem;align-items:center;animation:fadeUp 0.8s 0.3s ease both;}
+.btn-primary{background:var(--gold);color:#000;padding:1rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;border-radius:2px;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--cream);padding:1rem 2.2rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border:1px solid rgba(245,236,215,0.3);cursor:pointer;border-radius:2px;transition:all 0.3s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border-soft);animation:fadeUp 0.8s 0.4s ease both;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);}
+.stat-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+.hero-right{position:relative;overflow:hidden;background:linear-gradient(135deg,#111 0%,#1a1408 100%);}
+.hero-visual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.gelato-display{width:360px;height:360px;background:radial-gradient(circle at 40% 35%,rgba(201,151,58,0.12) 0%,transparent 70%);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8rem;box-shadow:0 0 80px rgba(201,151,58,0.08);animation:float 4s ease-in-out infinite;}
+.gelato-badge{position:absolute;top:40px;right:60px;background:var(--gold);color:#000;width:86px;height:86px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.54rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;line-height:1.6;text-align:center;animation:spin 20s linear infinite;}
+.hero-scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:0.68rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:0.5rem;animation:bounce 2s ease-in-out infinite;}
+.hero-scroll-hint::after{content:'↓';font-size:1rem;color:var(--gold);}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--gold);padding:0.85rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:marquee 22s linear infinite;}
+.marquee-item{display:inline-block;color:#000;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;padding:0 1.5rem;font-weight:500;}
+.marquee-dot{display:inline-block;width:4px;height:4px;background:rgba(0,0,0,0.4);border-radius:50%;vertical-align:middle;margin:0 0.3rem;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:6rem 4rem;}
+.section-eyebrow{font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;}
+.section-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--gold);}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.5rem);font-weight:300;line-height:1.1;color:var(--cream);margin-bottom:1rem;}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-sub{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:520px;font-weight:300;}
+
+/* ── MENU ── */
+#menu{background:var(--surface);}
+.menu-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;}
+.menu-filters{display:flex;gap:0.5rem;}
+.filter-btn{padding:0.4rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;border:1px solid var(--border-soft);background:transparent;color:var(--muted);border-radius:2px;cursor:pointer;transition:all 0.2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:#000;border-color:var(--gold);}
+.flavors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.flavor-card{border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative;background:var(--surface2);}
+.flavor-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.5);border-color:var(--gold);}
+.flavor-card.selected{border-color:var(--gold);border-width:2px;}
+.flavor-card.selected .flavor-check{opacity:1;}
+.flavor-visual{background:linear-gradient(135deg,#1a1408 0%,#0f0f0f 100%);height:175px;display:flex;align-items:center;justify-content:center;position:relative;}
+.flavor-emoji{font-size:3.8rem;filter:drop-shadow(0 4px 16px rgba(201,151,58,0.3));}
+.flavor-tag{position:absolute;top:10px;right:10px;background:var(--gold);color:#000;font-size:0.58rem;padding:3px 8px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;border-radius:2px;}
+.flavor-check{position:absolute;top:10px;left:10px;background:var(--gold);color:#000;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;opacity:0;transition:opacity 0.2s;}
+.flavor-info{padding:1.1rem 1.1rem 0.9rem;}
+.flavor-name{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:400;color:var(--cream);margin-bottom:4px;}
+.flavor-desc{font-size:0.76rem;color:var(--muted);line-height:1.6;margin-bottom:0.7rem;font-weight:300;}
+.flavor-footer{display:flex;justify-content:space-between;align-items:center;}
+.flavor-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-weight:400;}
+.qty-control{display:flex;align-items:center;gap:0.5rem;border:1px solid var(--border-soft);border-radius:2px;padding:2px 6px;}
+.qty-btn{background:none;border:none;color:var(--cream);font-size:1rem;cursor:pointer;padding:0 4px;font-weight:500;line-height:1.5;transition:color 0.2s;}
+.qty-btn:hover{color:var(--gold);}
+.qty-num{font-size:0.88rem;font-weight:500;min-width:18px;text-align:center;color:var(--cream);}
+
+/* ── ORDER BAR ── */
+.order-bar{position:fixed;bottom:0;left:0;right:0;background:#0d0d0d;border-top:1px solid var(--border);padding:1rem 4rem;display:flex;align-items:center;justify-content:space-between;z-index:99;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+.order-bar.visible{transform:translateY(0);}
+.order-bar-items{color:var(--muted);font-size:0.88rem;}
+.order-bar-total{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);font-weight:300;}
+.order-bar-left{display:flex;align-items:center;gap:2rem;}
+.order-bar-right{display:flex;align-items:center;gap:1rem;}
+.btn-checkout{background:var(--gold);color:#000;padding:0.8rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;border-radius:2px;transition:all 0.2s;}
+.btn-checkout:hover{background:var(--gold-light);}
+
+/* ── CHECKOUT MODAL ── */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;}
+.modal-backdrop.show{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:6px;width:560px;max-height:88vh;overflow-y:auto;box-shadow:0 40px 80px rgba(0,0,0,0.7);}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:1.75rem 2rem 1.25rem;border-bottom:1px solid var(--border-soft);}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--cream);}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:4px 8px;border-radius:2px;transition:all 0.2s;}
+.modal-close:hover{color:var(--cream);}
+.modal-body{padding:1.5rem 2rem;}
+.modal-footer{padding:1rem 2rem 1.75rem;}
+.order-summary{background:var(--surface2);border-radius:4px;padding:1.25rem;margin-bottom:1.5rem;border:1px solid var(--border-soft);}
+.order-summary-title{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500;}
+.summary-item{display:flex;justify-content:space-between;padding:0.4rem 0;font-size:0.88rem;color:var(--cream);border-bottom:1px solid var(--border-soft);}
+.summary-total{display:flex;justify-content:space-between;padding-top:0.75rem;border-top:1px solid var(--border);}
+.summary-total-label{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);align-self:center;}
+.summary-total-amount{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);font-weight:300;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-row{margin-bottom:1rem;}
+.form-label{display:block;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;font-weight:500;}
+.form-input{width:100%;background:var(--surface2);border:1px solid var(--border-soft);border-radius:3px;padding:0.7rem 1rem;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--muted);}
+.pay-methods{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.pay-option{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;border:1px solid var(--border-soft);border-radius:3px;cursor:pointer;transition:all 0.2s;font-size:0.82rem;color:var(--muted);background:var(--surface2);}
+.pay-option:hover,.pay-option.selected{border-color:var(--gold);color:var(--cream);background:rgba(201,151,58,0.1);}
+.success-screen{display:none;padding:3rem 2rem;text-align:center;}
+.success-screen.show{display:block;}
+.success-badge{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#000;font-size:1.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;}
+.success-id{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream);margin-bottom:0.25rem;}
+.success-msg{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;max-width:360px;margin-left:auto;margin-right:auto;}
+
+/* ── ABOUT ── */
+#about{background:var(--bg);}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;align-items:center;}
+.about-visual{background:linear-gradient(135deg,#1a1408 0%,#111 100%);border:1px solid var(--border);border-radius:6px;height:460px;display:flex;align-items:center;justify-content:center;font-size:8rem;}
+.about-features{margin-top:2.5rem;}
+.about-feature{display:flex;gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--border-soft);}
+.feature-icon{font-size:1.5rem;flex-shrink:0;}
+.feature-title{font-weight:500;color:var(--cream);margin-bottom:3px;}
+.feature-desc{font-size:0.84rem;color:var(--muted);line-height:1.65;font-weight:300;}
+
+/* ── FOOTER ── */
+footer{background:#050505;color:var(--cream);padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;}
+.footer-logo span{color:var(--gold);}
+.footer-copy{font-size:0.75rem;color:var(--muted);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.75rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.admin-trigger{font-size:0.62rem!important;color:rgba(255,255,255,0.06)!important;cursor:pointer;letter-spacing:0.15em;}
+.admin-trigger:hover{color:var(--gold)!important;}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:5rem;right:2rem;background:var(--surface2);color:var(--cream);padding:1rem 1.5rem;border-radius:4px;border-left:3px solid var(--gold);font-size:0.88rem;z-index:600;transform:translateX(130%);transition:transform 0.4s cubic-bezier(0.34,1.2,0.64,1);max-width:310px;box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+.toast.show{transform:translateX(0);}
+
+/* ── NOTIFICATION BANNER (admin new order alert) ── */
+.notif-banner{position:fixed;top:0;left:0;right:0;z-index:700;background:linear-gradient(90deg,#1a1200,#2a1f00,#1a1200);border-bottom:2px solid var(--gold);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;transform:translateY(-100%);transition:transform 0.5s cubic-bezier(0.34,1.3,0.64,1);}
+.notif-banner.show{transform:translateY(0);}
+.notif-left{display:flex;align-items:center;gap:1rem;}
+.notif-pulse{width:12px;height:12px;border-radius:50%;background:var(--gold);animation:npulse 1s ease-in-out infinite;}
+@keyframes npulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.6}}
+.notif-text{font-size:0.88rem;color:var(--cream);}
+.notif-text strong{color:var(--gold);}
+.notif-close{background:none;border:1px solid var(--border);color:var(--muted);font-size:0.75rem;cursor:pointer;padding:4px 12px;border-radius:2px;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.notif-close:hover{color:var(--cream);border-color:var(--muted2);}
+.notif-view{background:var(--gold);color:#000;border:none;font-size:0.75rem;cursor:pointer;padding:5px 14px;border-radius:2px;font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;}
+.notif-view:hover{background:var(--gold-light);}
+
+/* ── ADMIN LOGIN OVERLAY ── */
+#adminOverlay{display:none!important;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.97);backdrop-filter:blur(20px);align-items:center;justify-content:center;}
+#adminOverlay.show{display:flex!important;}
+.login-box{width:380px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:3rem 2.5rem;box-shadow:0 40px 80px rgba(0,0,0,0.8);text-align:center;}
+.login-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream);margin-bottom:0.25rem;}
+.login-logo span{color:var(--gold);}
+.login-sub{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem;}
+.login-label-txt{display:block;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-align:left;margin-bottom:0.5rem;font-weight:500;}
+.login-input{width:100%;background:var(--surface2);border:1px solid var(--border-soft);border-radius:3px;padding:0.85rem 1rem;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:1rem;outline:none;transition:border-color 0.2s;margin-bottom:1.25rem;letter-spacing:0.15em;text-align:center;}
+.login-input:focus{border-color:var(--gold);}
+.login-input::placeholder{color:var(--muted);letter-spacing:0;}
+.login-btn{width:100%;background:var(--gold);color:#000;padding:0.9rem;font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;border:none;cursor:pointer;border-radius:3px;transition:all 0.2s;}
+.login-btn:hover{background:var(--gold-light);}
+.login-error{font-size:0.8rem;color:var(--red);display:none;margin-top:0.75rem;}
+.login-error.show{display:block;}
+.login-hint{font-size:0.72rem;color:var(--muted);margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border-soft);}
+.login-back{background:none;border:none;color:var(--muted);font-size:0.75rem;cursor:pointer;margin-top:1rem;font-family:'DM Sans',sans-serif;transition:color 0.2s;}
+.login-back:hover{color:var(--cream);}
+
+/* ── ADMIN PANEL ── */
+#adminPanel{display:none!important;position:fixed;inset:0;z-index:490;background:var(--bg);overflow-y:auto;flex-direction:column;}
+#adminPanel.show{display:flex!important;}
+.admin-nav{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.admin-nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;}
+.admin-nav-logo span{color:var(--gold);}
+.admin-badge{background:rgba(201,151,58,0.15);border:1px solid var(--border);color:var(--gold);font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;padding:3px 10px;border-radius:20px;font-weight:500;margin-left:0.75rem;}
+.admin-nav-right{display:flex;align-items:center;gap:0.75rem;}
+.ab{background:transparent;border:1px solid var(--border-soft);color:var(--muted2);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.9rem;border-radius:2px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.ab:hover{color:var(--cream);border-color:var(--muted2);}
+.ab.gold{color:var(--gold);border-color:var(--border);}
+.ab.gold:hover{background:rgba(201,151,58,0.1);}
+.ab.danger:hover{border-color:var(--red);color:var(--red);}
+
+/* notification permission button */
+.notif-perm-btn{display:flex;align-items:center;gap:0.5rem;background:rgba(201,151,58,0.12);border:1px solid var(--border);color:var(--gold);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.9rem;border-radius:2px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.notif-perm-btn:hover{background:rgba(201,151,58,0.22);}
+.notif-perm-btn.granted{color:var(--green);border-color:rgba(76,175,110,0.3);background:rgba(76,175,110,0.08);cursor:default;}
+
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border-soft);border-bottom:1px solid var(--border-soft);}
+.stat-card{background:var(--surface);padding:1.5rem 2rem;}
+.stat-card-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;font-weight:500;}
+.sc-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream);}
+.sc-val.gold{color:var(--gold);}
+.stat-card-sub{font-size:0.7rem;color:var(--muted);margin-top:2px;}
+
+.admin-main{flex:1;padding:2rem;}
+.admin-filters{display:flex;align-items:center;gap:0.6rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.af-btn{padding:0.38rem 0.9rem;border:1px solid var(--border-soft);background:transparent;color:var(--muted2);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;border-radius:2px;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.af-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+.af-btn:hover:not(.active){color:var(--cream);border-color:var(--muted2);}
+.fcnt{background:var(--surface3);color:var(--muted2);font-size:0.58rem;padding:1px 6px;border-radius:10px;margin-left:3px;}
+.admin-search{margin-left:auto;background:var(--surface2);border:1px solid var(--border-soft);border-radius:3px;padding:0.38rem 0.9rem;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.82rem;outline:none;transition:border-color 0.2s;width:210px;}
+.admin-search:focus{border-color:var(--gold);}
+.admin-search::placeholder{color:var(--muted);}
+
+.orders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem;}
+.order-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:6px;padding:1.25rem;transition:all 0.2s;position:relative;overflow:hidden;}
+.order-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;}
+.order-card.status-pending::before{background:var(--gold);}
+.order-card.status-paid::before{background:var(--blue);}
+.order-card.status-done::before{background:var(--green);}
+.order-card:hover{border-color:rgba(201,151,58,0.25);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.order-card.new-order{animation:newCard 0.6s ease both;}
+@keyframes newCard{from{opacity:0;transform:scale(0.96) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;}
+.card-id{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream);font-weight:400;}
+.status-pill{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;font-weight:600;}
+.pill-pending{background:rgba(201,151,58,0.15);color:var(--gold);border:1px solid rgba(201,151,58,0.3);}
+.pill-paid{background:rgba(74,144,201,0.15);color:var(--blue);border:1px solid rgba(74,144,201,0.3);}
+.pill-done{background:rgba(76,175,110,0.15);color:var(--green);border:1px solid rgba(76,175,110,0.3);}
+.card-customer{font-size:0.92rem;font-weight:500;color:var(--cream);margin-bottom:2px;}
+.card-meta{font-size:0.75rem;color:var(--muted2);margin-bottom:0.5rem;}
+.card-note{font-size:0.72rem;color:var(--muted);font-style:italic;margin-bottom:3px;}
+.card-items{background:var(--surface2);border-radius:3px;padding:0.7rem;margin:0.6rem 0;font-size:0.8rem;color:var(--muted2);line-height:1.8;border:1px solid var(--border-soft);}
+.card-footer2{display:flex;justify-content:space-between;align-items:center;padding-top:0.7rem;border-top:1px solid var(--border-soft);}
+.card-amount{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-weight:300;}
+.card-pay{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted2);background:var(--surface3);padding:3px 8px;border-radius:2px;}
+.card-actions{display:flex;gap:0.5rem;margin-top:0.75rem;}
+.ac-btn{flex:1;padding:0.5rem;border:none;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.ac-paid{background:rgba(74,144,201,0.12);color:var(--blue);border:1px solid rgba(74,144,201,0.3);}
+.ac-paid:hover{background:var(--blue);color:#fff;}
+.ac-done{background:rgba(76,175,110,0.12);color:var(--green);border:1px solid rgba(76,175,110,0.3);}
+.ac-done:hover{background:var(--green);color:#fff;}
+.ac-del{background:rgba(201,64,64,0.1);color:var(--red);border:1px solid rgba(201,64,64,0.2);flex:none;padding:0.5rem 0.75rem;}
+.ac-del:hover{background:var(--red);color:#fff;}
+.no-orders{grid-column:1/-1;text-align:center;padding:5rem 2rem;}
+.no-orders-icon{font-size:3rem;margin-bottom:1rem;opacity:0.35;}
+.no-orders-text{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--muted2);}
+.no-orders-sub{font-size:0.8rem;color:var(--muted);margin-top:0.5rem;}
+.rdot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:0.4rem;animation:rpulse 2s ease-in-out infinite;}
+@keyframes rpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:6rem 1.5rem 3rem;}
+  section{padding:4rem 1.5rem;}
+  .flavors-grid{grid-template-columns:repeat(2,1fr);}
+  .menu-header{flex-direction:column;gap:1.5rem;align-items:flex-start;}
+  .about-grid{grid-template-columns:1fr;gap:2rem;}
+  .about-visual{height:180px;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+  .order-bar{padding:1rem 1.5rem;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .admin-nav-right{gap:0.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     CUSTOMER WEBSITE
+═══════════════════════════════════════ -->
+
+<nav>
+  <div class="nav-logo">Gelato <span>Luxe</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Est. 2018 · Artisan Ice Cream</div>
+    <h1 class="hero-title">Pure Indian<br><em>flavours,</em><br>crafted with love</h1>
+    <p class="hero-desc">Premium artisan ice cream rooted in Indian ingredients — saffron, cardamom, rose, mango. Every scoop is a celebration of taste.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">18+</div><div class="stat-label">Desi Flavors</div></div>
+      <div><div class="stat-num">8K+</div><div class="stat-label">Happy Customers</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Natural Ingredients</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="gelato-display">🍦</div>
+      <div class="gelato-badge">Premium · Artisan · Fresh ·&nbsp;</div>
+    </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Kesar Pista</span><span class="marquee-dot"></span><span class="marquee-item">Alphonso Mango</span><span class="marquee-dot"></span><span class="marquee-item">Gulab Jamun</span><span class="marquee-dot"></span><span class="marquee-item">Rose Falooda</span><span class="marquee-dot"></span><span class="marquee-item">Dark Chocolate Sea Salt</span><span class="marquee-dot"></span><span class="marquee-item">Thandai Bliss</span><span class="marquee-dot"></span><span class="marquee-item">Coconut Jaggery</span><span class="marquee-dot"></span><span class="marquee-item">Malai Kulfi</span><span class="marquee-dot"></span><span class="marquee-item">Kesar Pista</span><span class="marquee-dot"></span><span class="marquee-item">Alphonso Mango</span><span class="marquee-dot"></span><span class="marquee-item">Gulab Jamun</span><span class="marquee-dot"></span><span class="marquee-item">Rose Falooda</span><span class="marquee-dot"></span><span class="marquee-item">Dark Chocolate Sea Salt</span><span class="marquee-dot"></span><span class="marquee-item">Thandai Bliss</span><span class="marquee-dot"></span><span class="marquee-item">Coconut Jaggery</span><span class="marquee-dot"></span><span class="marquee-item">Malai Kulfi</span><span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-eyebrow">Curated Selection</div>
+      <h2 class="section-title">Our <em>Signature</em><br>Flavors</h2>
+    </div>
+    <div>
+      <p class="section-sub" style="margin-bottom:1.5rem;">Small-batch, slow-churned. Inspired by the finest Indian ingredients and traditions.</p>
+      <div class="menu-filters">
+        <button class="filter-btn active" onclick="filterFlavors('all',this)">All</button>
+        <button class="filter-btn" onclick="filterFlavors('classic',this)">Classic</button>
+        <button class="filter-btn" onclick="filterFlavors('seasonal',this)">Seasonal</button>
+        <button class="filter-btn" onclick="filterFlavors('vegan',this)">Vegan</button>
+      </div>
+    </div>
+  </div>
+  <div class="flavors-grid" id="flavorsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">🍨</div>
+    <div>
+      <div class="section-eyebrow">Our Philosophy</div>
+      <h2 class="section-title">Born from love of <em>real ingredients</em></h2>
+      <p class="section-sub">We started Gelato Luxe with one belief — ice cream should taste exactly like the ingredients it's made from. No shortcuts, just honest craft.</p>
+      <div class="about-features">
+        <div class="about-feature"><div class="feature-icon">🌿</div><div><div class="feature-title">Farm-to-Scoop Sourcing</div><div class="feature-desc">Alphonso mangoes from Ratnagiri, saffron from Kashmir, pistachios from Iran — only the finest.</div></div></div>
+        <div class="about-feature"><div class="feature-icon">🧪</div><div><div class="feature-title">No Artificial Anything</div><div class="feature-desc">Zero artificial colors, flavors, or preservatives — ever. Just pure, honest ingredients.</div></div></div>
+        <div class="about-feature"><div class="feature-icon">❄️</div><div><div class="feature-title">Slow-Churned Perfection</div><div class="feature-desc">Traditional slow-churn method creates the creamiest, densest gelato possible.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Gelato <span>Luxe</span></div>
+  <p class="footer-copy">© 2025 Gelato Luxe · All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Contact</a>
+    <a href="#" class="admin-trigger" onclick="openAdminLogin(event)">Admin</a>
+  </div>
+</footer>
+
+<!-- ORDER BAR -->
+<div class="order-bar" id="orderBar">
+  <div class="order-bar-left">
+    <div>
+      <div class="order-bar-items" id="barItems">0 items</div>
+      <div class="order-bar-total" id="barTotal">₹0</div>
+    </div>
+  </div>
+  <div class="order-bar-right">
+    <button class="btn-checkout" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box">
+    <div id="checkoutView">
+      <div class="modal-header">
+        <div class="modal-title">Complete Your Order</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary">
+          <div class="order-summary-title">Order Summary</div>
+          <div id="summaryItems"></div>
+          <div class="summary-total">
+            <span class="summary-total-label">Total Amount</span>
+            <span class="summary-total-amount" id="summaryTotal">₹0</span>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">Full Name</label><input class="form-input" id="custName" type="text" placeholder="Your full name"/></div>
+          <div class="form-row"><label class="form-label">Phone</label><input class="form-input" id="custPhone" type="tel" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="form-row"><label class="form-label">Delivery Address (optional)</label><input class="form-input" id="custAddress" type="text" placeholder="Table number or delivery address"/></div>
+        <div class="form-row">
+          <label class="form-label">Payment Method</label>
+          <div class="pay-methods">
+            <div class="pay-option selected" onclick="selectPay(this,'UPI')"><span>📱</span>UPI</div>
+            <div class="pay-option" onclick="selectPay(this,'Card')"><span>💳</span>Card</div>
+            <div class="pay-option" onclick="selectPay(this,'Cash')"><span>💵</span>Cash</div>
+            <div class="pay-option" onclick="selectPay(this,'Net Banking')"><span>🏦</span>Net Banking</div>
+          </div>
+        </div>
+        <div class="form-row"><label class="form-label">Special Instructions</label><input class="form-input" id="custNotes" type="text" placeholder="Allergies, preferences, requests..."/></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" style="width:100%;text-align:center;padding:1rem;" onclick="placeOrder()">Confirm Order →</button>
+      </div>
+    </div>
+    <div class="success-screen" id="successView">
+      <div class="success-badge">✓</div>
+      <div class="success-id" id="successId">GL-1001</div>
+      <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Order Placed Successfully</div>
+      <p class="success-msg" id="successMsg"></p>
+      <button class="btn-primary" onclick="closeModal()">Continue Browsing</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NEW ORDER NOTIFICATION BANNER -->
+<div class="notif-banner" id="notifBanner">
+  <div class="notif-left">
+    <div class="notif-pulse"></div>
+    <div class="notif-text" id="notifText">🔔 New order received!</div>
+  </div>
+  <div style="display:flex;gap:0.5rem;">
+    <button class="notif-view" onclick="viewOrderInAdmin()">View in Admin</button>
+    <button class="notif-close" onclick="closeNotifBanner()">Dismiss</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN LOGIN OVERLAY
+═══════════════════════════════════════ -->
+<div id="adminOverlay" style="display:none">
+  <div class="login-box">
+    <div class="login-logo">Gelato <span>Luxe</span></div>
+    <div class="login-sub">Admin Panel</div>
+    <label class="login-label-txt">Password</label>
+    <input class="login-input" type="password" id="adminPassInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doAdminLogin()"/>
+    <button class="login-btn" onclick="doAdminLogin()">Access Dashboard</button>
+    <div class="login-error" id="adminLoginError">Incorrect password. Try again.</div>
+    <div class="login-hint">Default password: <strong style="color:var(--gold)">admin123</strong><br>Change <code>ADMIN_PASS</code> in the script before going live!</div>
+    <button class="login-back" onclick="closeAdminLogin()">← Back to site</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN PANEL
+═══════════════════════════════════════ -->
+<div id="adminPanel" style="display:none">
+
+  <nav class="admin-nav">
+    <div style="display:flex;align-items:center;">
+      <div class="admin-nav-logo">Gelato <span>Luxe</span></div>
+      <span class="admin-badge">Admin</span>
+    </div>
+    <div class="admin-nav-right">
+      <button class="notif-perm-btn" id="notifPermBtn" onclick="requestNotifPermission()">
+        🔔 Enable Notifications
+      </button>
+      <span style="font-size:0.68rem;color:var(--muted);"><span class="rdot"></span>Live · 10s refresh</span>
+      <button class="ab gold" onclick="refreshAdmin()">↻ Refresh</button>
+      <button class="ab" onclick="closeAdmin()">← Back to Site</button>
+      <button class="ab danger" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-card-label">Total Orders</div><div class="sc-val" id="statTotal">0</div><div class="stat-card-sub">All time</div></div>
+    <div class="stat-card"><div class="stat-card-label">Pending</div><div class="sc-val gold" id="statPending">0</div><div class="stat-card-sub">Awaiting action</div></div>
+    <div class="stat-card"><div class="stat-card-label">Revenue Today</div><div class="sc-val gold" id="statRevenue">₹0</div><div class="stat-card-sub">Paid + completed</div></div>
+    <div class="stat-card"><div class="stat-card-label">Completed</div><div class="sc-val" id="statDone">0</div><div class="stat-card-sub">Fulfilled orders</div></div>
+  </div>
+
+  <!-- ORDERS -->
+  <div class="admin-main">
+    <div class="admin-filters">
+      <span style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-right:0.3rem;">Orders</span>
+      <button class="af-btn active" onclick="setAdminFilter('all',this)">All <span class="fcnt" id="cnt-all">0</span></button>
+      <button class="af-btn" onclick="setAdminFilter('pending',this)">Pending <span class="fcnt" id="cnt-pending">0</span></button>
+      <button class="af-btn" onclick="setAdminFilter('paid',this)">Paid <span class="fcnt" id="cnt-paid">0</span></button>
+      <button class="af-btn" onclick="setAdminFilter('done',this)">Completed <span class="fcnt" id="cnt-done">0</span></button>
+      <input class="admin-search" type="text" id="adminSearch" placeholder="Search name or order ID..." oninput="renderAdminOrders()"/>
+    </div>
+    <div class="orders-grid" id="ordersGrid"></div>
+  </div>
+
+</div><!-- end adminPanel -->
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT — ALL LOGIC
+═══════════════════════════════════════ -->
+<script>
+// ─────────────────────────────────────────
+// CONFIG — change these!
+// ─────────────────────────────────────────
+const ADMIN_PASS = 'admin123';   // ← your admin password
+const SHOP_NAME  = 'Gelato Luxe';
+
+// ─────────────────────────────────────────
+// STORAGE
+// ─────────────────────────────────────────
+const SK = 'gelatoluxe_orders';
+function loadOrders(){ try{ return JSON.parse(localStorage.getItem(SK)||'[]'); }catch(e){ return []; } }
+function saveOrders(o){ localStorage.setItem(SK, JSON.stringify(o)); }
+
+// ─────────────────────────────────────────
+// FLAVORS DATA
+// ─────────────────────────────────────────
+const flavors = [
+  {id:1, name:'Kesar Pista',        emoji:'🌼', desc:'Kashmir saffron threads with crushed Iranian pistachios — the crown jewel of Indian ice cream.',     price:180, tag:'Bestseller', cat:'classic'},
+  {id:2, name:'Alphonso Mango',     emoji:'🥭', desc:'Pure Ratnagiri Alphonso pulp slow-churned with cream. No essence, just the real thing.',             price:160, tag:'Seasonal',  cat:'seasonal'},
+  {id:3, name:'Gulab Jamun',        emoji:'🍮', desc:'Soft gulab jamun pieces folded into cardamom-rose ice cream. Mithai meets gelato.',                   price:170, tag:'Special',   cat:'classic'},
+  {id:4, name:'Rose Falooda',       emoji:'🌹', desc:'Rooh afza, basil seeds and vermicelli swirled into silky milk ice cream.',                            price:165, tag:'Premium',   cat:'classic'},
+  {id:5, name:'Dark Chocolate',     emoji:'🍫', desc:'72% dark couverture with a sprinkle of Himalayan pink salt for depth.',                              price:175, tag:'Classic',   cat:'classic'},
+  {id:6, name:'Thandai Bliss',      emoji:'🥛', desc:'Almonds, fennel, rose petals, pepper and cardamom in creamy milk ice cream.',                        price:170, tag:'Seasonal',  cat:'seasonal'},
+  {id:7, name:'Coconut Jaggery',    emoji:'🥥', desc:'Fresh Kerala coconut milk with unrefined jaggery. Dairy-free and caramel-sweet.',                    price:155, tag:'Vegan',     cat:'vegan'},
+  {id:8, name:'Malai Kulfi',        emoji:'🌾', desc:'Classic condensed milk kulfi slow-reduced with cardamom, topped with pistachios.',                   price:150, tag:'Classic',   cat:'classic'},
+];
+
+// ─────────────────────────────────────────
+// CART & MENU
+// ─────────────────────────────────────────
+let cart={}, payMethod='UPI', orderCounter=loadOrders().length+1001, custFilter='all';
+
+function filterFlavors(cat,btn){
+  custFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+
+function renderMenu(){
+  const list = custFilter==='all' ? flavors : flavors.filter(f=>f.cat===custFilter);
+  document.getElementById('flavorsGrid').innerHTML = list.map(f=>`
+    <div class="flavor-card ${cart[f.id]?'selected':''}" id="fc-${f.id}">
+      <div class="flavor-visual">
+        ${f.tag?`<span class="flavor-tag">${f.tag}</span>`:''}
+        <span class="flavor-check">✓</span>
+        <span class="flavor-emoji">${f.emoji}</span>
+      </div>
+      <div class="flavor-info">
+        <div class="flavor-name">${f.name}</div>
+        <div class="flavor-desc">${f.desc}</div>
+        <div class="flavor-footer">
+          <div class="flavor-price">₹${f.price}</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${f.id},-1,event)">−</button>
+            <span class="qty-num" id="qn-${f.id}">${cart[f.id]||0}</span>
+            <button class="qty-btn" onclick="changeQty(${f.id},1,event)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function changeQty(id,delta,e){
+  e.stopPropagation();
+  const next=(cart[id]||0)+delta;
+  if(next<0) return;
+  if(next===0) delete cart[id]; else cart[id]=next;
+  const el=document.getElementById('qn-'+id), card=document.getElementById('fc-'+id);
+  if(el) el.textContent=cart[id]||0;
+  if(card) card.className='flavor-card'+(cart[id]?' selected':'');
+  updateBar();
+}
+
+function updateBar(){
+  const ids=Object.keys(cart);
+  if(!ids.length){ document.getElementById('orderBar').classList.remove('visible'); return; }
+  let total=0, count=0;
+  ids.forEach(id=>{ const f=flavors.find(x=>x.id==id); total+=f.price*cart[id]; count+=cart[id]; });
+  document.getElementById('barItems').textContent = count+(count===1?' item':' items');
+  document.getElementById('barTotal').textContent  = '₹'+total;
+  document.getElementById('orderBar').classList.add('visible');
+}
+
+function openCheckout(){
+  const ids=Object.keys(cart); let html='',total=0;
+  ids.forEach(id=>{ const f=flavors.find(x=>x.id==id); const sub=f.price*cart[id]; total+=sub;
+    html+=`<div class="summary-item"><span>${f.emoji} ${f.name} × ${cart[id]}</span><span>₹${sub}</span></div>`; });
+  document.getElementById('summaryItems').innerHTML=html;
+  document.getElementById('summaryTotal').textContent='₹'+total;
+  document.getElementById('checkoutView').style.display='block';
+  document.getElementById('successView').classList.remove('show');
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+
+function selectPay(el,m){
+  document.querySelectorAll('.pay-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected'); payMethod=m;
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('show'); }
+
+// ─────────────────────────────────────────
+// PLACE ORDER + FIRE NOTIFICATIONS
+// ─────────────────────────────────────────
+function placeOrder(){
+  const name  = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  if(!name)  { showToast('Please enter your name');         return; }
+  if(!phone) { showToast('Please enter your phone number'); return; }
+
+  const ids=Object.keys(cart); let total=0;
+  const items=ids.map(id=>{ const f=flavors.find(x=>x.id==id); total+=f.price*cart[id]; return `${f.emoji} ${f.name} ×${cart[id]}`; });
+
+  const orderId='GL-'+(orderCounter++);
+  const order={
+    id:orderId, customer:name, phone,
+    address:document.getElementById('custAddress').value,
+    notes:document.getElementById('custNotes').value,
+    items, total, payment:payMethod, status:'pending',
+    time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    date:new Date().toLocaleDateString('en-IN'),
+    isNew:true
+  };
+
+  const all=loadOrders(); all.unshift(order); saveOrders(all);
+
+  // ── FIRE ALL NOTIFICATIONS ──
+  fireAdminNotification(order);
+
+  // Show success screen
+  document.getElementById('successId').textContent=orderId;
+  document.getElementById('successMsg').textContent=
+    `Thank you, ${name}! Your order of ${items.length} flavour${items.length>1?'s':''} totalling ₹${total} via ${payMethod} has been placed. We'll have it ready shortly.`;
+  document.getElementById('checkoutView').style.display='none';
+  document.getElementById('successView').classList.add('show');
+
+  cart={}; updateBar(); renderMenu();
+  ['custName','custPhone','custAddress','custNotes'].forEach(id=>document.getElementById(id).value='');
+}
+
+document.getElementById('modalBackdrop').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+
+// ─────────────────────────────────────────
+// NOTIFICATION SYSTEM
+// ─────────────────────────────────────────
+
+// 1. SOUND ALERT — plays a short beep using Web Audio API (no external files needed)
+function playOrderSound(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+
+    // Chime: 3 ascending beeps
+    const notes=[523, 659, 784]; // C, E, G — major chord
+    notes.forEach((freq,i)=>{
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i*0.18);
+      gain.gain.setValueAtTime(0, ctx.currentTime + i*0.18);
+      gain.gain.linearRampToValueAtTime(0.4, ctx.currentTime + i*0.18 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i*0.18 + 0.4);
+      osc.start(ctx.currentTime + i*0.18);
+      osc.stop(ctx.currentTime + i*0.18 + 0.45);
+    });
+  } catch(e){ console.warn('Audio not available:', e); }
+}
+
+// 2. BROWSER PUSH NOTIFICATION
+function requestNotifPermission(){
+  if(!('Notification' in window)){
+    showToast('This browser does not support notifications');
+    return;
+  }
+  Notification.requestPermission().then(perm=>{
+    updateNotifBtn(perm);
+    if(perm==='granted'){
+      showToast('✓ Notifications enabled! You will be alerted on new orders.');
+      // Send a test notification
+      new Notification(SHOP_NAME+' — Admin', {
+        body:'🔔 Notifications are now ON. You will be alerted for every new order.',
+        icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍦</text></svg>'
+      });
+    } else {
+      showToast('Notification permission denied. Only in-page alerts will work.');
+    }
+  });
+}
+
+function updateNotifBtn(perm){
+  const btn=document.getElementById('notifPermBtn');
+  if(!btn) return;
+  if(perm==='granted'){
+    btn.textContent='✓ Notifications ON';
+    btn.classList.add('granted');
+    btn.onclick=null;
+  } else {
+    btn.textContent='🔔 Enable Notifications';
+    btn.classList.remove('granted');
+  }
+}
+
+function sendBrowserNotif(order){
+  if(!('Notification' in window) || Notification.permission!=='granted') return;
+  try{
+    const n = new Notification(`🔔 New Order — ${SHOP_NAME}`, {
+      body:`${order.customer} ordered ${order.items.length} item${order.items.length>1?'s':''} · ₹${order.total} · ${order.payment}`,
+      icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🍦</text></svg>',
+      badge:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔔</text></svg>',
+      tag:'new-order',
+      requireInteraction:true  // stays until dismissed
+    });
+    n.onclick=function(){ window.focus(); openAdminFromNotif(); n.close(); };
+  } catch(e){ console.warn('Push notif error:',e); }
+}
+
+// 3. IN-PAGE BANNER (shows even when admin panel is closed)
+let notifBannerTimer;
+function showNotifBanner(order){
+  const banner=document.getElementById('notifBanner');
+  document.getElementById('notifText').innerHTML=
+    `🔔 <strong>New order ${order.id}</strong> from <strong>${order.customer}</strong> — ₹${order.total}`;
+  banner.classList.add('show');
+  clearTimeout(notifBannerTimer);
+  notifBannerTimer=setTimeout(closeNotifBanner, 12000); // auto-hide after 12s
+}
+function closeNotifBanner(){
+  document.getElementById('notifBanner').classList.remove('show');
+}
+function viewOrderInAdmin(){
+  closeNotifBanner();
+  if(!adminLoggedIn){ openAdminLogin({preventDefault:()=>{}}); return; }
+  openAdminFromNotif();
+}
+function openAdminFromNotif(){
+  const ap=document.getElementById('adminPanel');
+  ap.style.display=''; ap.classList.add('show');
+  document.body.style.overflow='hidden';
+  adminFilter='pending';
+  document.querySelectorAll('.af-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.af-btn')[1].classList.add('active');
+  renderAdminOrders();
+}
+
+// MASTER: fire all 3 notification types together
+function fireAdminNotification(order){
+  playOrderSound();
+  sendBrowserNotif(order);
+  showNotifBanner(order);
+}
+
+// ─────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ─────────────────────────────────────────
+// ADMIN AUTH
+// ─────────────────────────────────────────
+let adminLoggedIn=false, adminRefreshInterval;
+
+function openAdminLogin(e){
+  e.preventDefault();
+  const ov=document.getElementById('adminOverlay');
+  ov.style.display='';
+  ov.classList.add('show');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(),120);
+}
+function closeAdminLogin(){
+  const ov=document.getElementById('adminOverlay');
+  ov.classList.remove('show');
+  ov.style.display='none';
+  document.getElementById('adminPassInput').value='';
+  document.getElementById('adminLoginError').classList.remove('show');
+}
+function doAdminLogin(){
+  const val=document.getElementById('adminPassInput').value;
+  if(val===ADMIN_PASS){
+    adminLoggedIn=true;
+    const ov=document.getElementById('adminOverlay');
+    ov.classList.remove('show'); ov.style.display='none';
+    const ap=document.getElementById('adminPanel');
+    ap.style.display=''; ap.classList.add('show');
+    document.body.style.overflow='hidden';
+    updateNotifBtn(typeof Notification!=='undefined'?Notification.permission:'default');
+    renderAdminOrders();
+    updateAdminStats();
+    adminRefreshInterval=setInterval(()=>{ renderAdminOrders(); updateAdminStats(); },10000);
+  } else {
+    document.getElementById('adminLoginError').classList.add('show');
+    document.getElementById('adminPassInput').value='';
+    setTimeout(()=>document.getElementById('adminLoginError').classList.remove('show'),3000);
+  }
+}
+function closeAdmin(){
+  clearInterval(adminRefreshInterval);
+  const ap=document.getElementById('adminPanel');
+  ap.classList.remove('show'); ap.style.display='none';
+  document.body.style.overflow='';
+}
+function logoutAdmin(){
+  adminLoggedIn=false;
+  clearInterval(adminRefreshInterval);
+  const ap=document.getElementById('adminPanel');
+  ap.classList.remove('show'); ap.style.display='none';
+  document.body.style.overflow='';
+  document.getElementById('adminPassInput').value='';
+}
+function refreshAdmin(){ renderAdminOrders(); updateAdminStats(); showToast('Dashboard refreshed'); }
+
+// ─────────────────────────────────────────
+// ADMIN DASHBOARD
+// ─────────────────────────────────────────
+let adminFilter='all';
+
+function setAdminFilter(f,btn){
+  adminFilter=f;
+  document.querySelectorAll('.af-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAdminOrders();
+}
+
+function updateAdminStats(){
+  const orders=loadOrders();
+  const today=new Date().toLocaleDateString('en-IN');
+  const pending=orders.filter(o=>o.status==='pending').length;
+  const done=orders.filter(o=>o.status==='done').length;
+  const revenue=orders.filter(o=>o.date===today&&o.status!=='pending').reduce((s,o)=>s+o.total,0);
+  document.getElementById('statTotal').textContent  = orders.length;
+  document.getElementById('statPending').textContent= pending;
+  document.getElementById('statRevenue').textContent= '₹'+revenue;
+  document.getElementById('statDone').textContent   = done;
+  document.getElementById('cnt-all').textContent    = orders.length;
+  document.getElementById('cnt-pending').textContent= pending;
+  document.getElementById('cnt-paid').textContent   = orders.filter(o=>o.status==='paid').length;
+  document.getElementById('cnt-done').textContent   = done;
+}
+
+function renderAdminOrders(){
+  updateAdminStats();
+  let orders=loadOrders();
+  const search=document.getElementById('adminSearch').value.toLowerCase();
+  if(adminFilter!=='all') orders=orders.filter(o=>o.status===adminFilter);
+  if(search) orders=orders.filter(o=>
+    o.customer.toLowerCase().includes(search)||
+    o.id.toLowerCase().includes(search)||
+    o.phone.includes(search)
+  );
+
+  const grid=document.getElementById('ordersGrid');
+  if(!orders.length){
+    grid.innerHTML=`<div class="no-orders">
+      <div class="no-orders-icon">📋</div>
+      <div class="no-orders-text">${search?'No results found':'No orders here yet'}</div>
+      <div class="no-orders-sub">${search?'Try a different search term':'Orders placed on the customer site appear here instantly'}</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=orders.map(o=>{
+    // clear isNew flag after rendering
+    const isNew=o.isNew;
+    if(isNew){ const all=loadOrders(); const idx=all.findIndex(x=>x.id===o.id); if(idx>-1){all[idx].isNew=false;saveOrders(all);} }
+
+    const pill=o.status==='pending'
+      ?`<span class="status-pill pill-pending">⏳ Pending</span>`
+      :o.status==='paid'
+        ?`<span class="status-pill pill-paid">💳 Paid</span>`
+        :`<span class="status-pill pill-done">✓ Done</span>`;
+
+    const acts=o.status==='pending'
+      ?`<button class="ac-btn ac-paid" onclick="adminMarkPaid('${o.id}')">Mark Paid</button>
+        <button class="ac-btn ac-done" onclick="adminMarkDone('${o.id}')">Mark Done</button>`
+      :o.status==='paid'
+        ?`<button class="ac-btn ac-done" onclick="adminMarkDone('${o.id}')">Mark Done</button>`
+        :'';
+
+    return `<div class="order-card status-${o.status}${isNew?' new-order':''}">
+      <div class="card-top"><div class="card-id">${o.id}</div>${pill}</div>
+      <div class="card-customer">${o.customer}</div>
+      <div class="card-meta">📱 ${o.phone} · ${o.time}${o.date?' · '+o.date:''}</div>
+      ${o.address?`<div class="card-note">📍 ${o.address}</div>`:''}
+      ${o.notes  ?`<div class="card-note">📝 ${o.notes}</div>`:''}
+      <div class="card-items">${o.items.join('<br>')}</div>
+      <div class="card-footer2">
+        <div class="card-amount">₹${o.total}</div>
+        <div class="card-pay">${o.payment}</div>
+      </div>
+      <div class="card-actions">
+        ${acts}
+        <button class="ac-btn ac-del" onclick="adminDelete('${o.id}')" title="Delete">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function adminMarkPaid(id){
+  const orders=loadOrders(); const o=orders.find(x=>x.id===id);
+  if(o){ o.status='paid'; saveOrders(orders); renderAdminOrders(); showToast('💳 Payment received for '+id); }
+}
+function adminMarkDone(id){
+  const orders=loadOrders(); const o=orders.find(x=>x.id===id);
+  if(o){ o.status='done'; saveOrders(orders); renderAdminOrders(); showToast('✓ Order '+id+' completed!'); }
+}
+function adminDelete(id){
+  if(!confirm('Delete order '+id+'? This cannot be undone.')) return;
+  saveOrders(loadOrders().filter(x=>x.id!==id));
+  renderAdminOrders();
+  showToast('Order deleted');
+}
+
+// ─────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────
+renderMenu();
+
+// Update notif button state on load (if permission was already granted before)
+if(typeof Notification!=='undefined' && Notification.permission==='granted'){
+  updateNotifBtn('granted');
+}
+</script>
+
+</body>
+</html>
